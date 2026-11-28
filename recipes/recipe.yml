@@ -29,6 +29,7 @@ modules:
           - org.qbittorrent.qBittorrent
           - org.onlyoffice.desktopeditors
           - org.deskflow.deskflow
+          - org.kde.kate
   - type: gnome-extensions
     install:
       - 545 # Hide Top Bar
