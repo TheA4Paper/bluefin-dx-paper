@@ -1,28 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-file="/usr/share/gnome-shell/extensions/hidetopbar@mathieu.bidon.ca/panelVisibilityManager.js"
-target="delta_y = -PanelBox.height;"
-replacement="delta_y = -PanelBox.height-10;"
+FILE="/usr/share/gnome-shell/extensions/hidetopbar@mathieu.bidon.ca/panelVisibilityManager.js"
 
-if [ ! -f "$file" ]; then
-  echo "File not found: $file" >&2
+if [[ ! -f "$FILE" ]]; then
+  echo "File not found: $FILE" >&2
   exit 1
 fi
 
-python3 - "$file" "$target" "$replacement" <<'EOF'
-import sys
+# Create a backup before modifying
+cp -n "$FILE" "${FILE}.bak"
 
-path, target, replacement = sys.argv[1:4]
+# Replace occurrences even if indented or part of a larger line
+sed -i 's/delta_y = -PanelBox\.height;/delta_y = -PanelBox.height-10;/g' "$FILE"
 
-with open(path, "r", encoding="utf-8") as f:
-    content = f.read()
-
-if target not in content:
-    sys.exit(1)
-
-updated = content.replace(target, replacement, 1)
-
-with open(path, "w", encoding="utf-8") as f:
-    f.write(updated)
-EOF
+echo "Updated $FILE (backup at ${FILE}.bak)"
