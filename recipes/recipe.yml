@@ -13,6 +13,7 @@ modules:
         - roc-toolkit
         - gnome-shell-extension-ddterm
         - brightnessctl
+        - unrar
   - type: default-flatpaks
     configurations:
       - notify: true
@@ -29,6 +30,7 @@ modules:
           - org.qbittorrent.qBittorrent
           - org.onlyoffice.desktopeditors
           - org.deskflow.deskflow
+          - io.github.peazip.PeaZip
           - org.kde.kate
   - type: gnome-extensions
     install:
